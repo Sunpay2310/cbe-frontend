@@ -1,106 +1,133 @@
-<div>
+<div class="container-fluid">
     <form (submit)="onCreateWeights()">
-        <label for="topic-th">หัวข้อกาษาไทย: </label>
-        <input type="text" name="topic-th" [(ngModel)]="newTopic.topicTh" >
-        <label for="topic-en">หัวข้อกาษาอังกฤษ: </label>
-        <input type="text" name="topic-en" [(ngModel)]="newTopic.topicEn">
-        <label name="acronym">ตัวย่อ: </label>
-        <input type="text" name="acronym" [(ngModel)]="newTopic.acronym">
-        <hr>
-        <button  class="right-button" type="button" (click)="addWeight()">เพิ่มกระบวนการ</button>
-        <br>
-        <h2>หลักเกณฑ์</h2>
-        <table>
-            <tr>
-                <th>กระบวนการ</th>
-                <th>ประเด็น</th>
-                <th>ประเด็นย่อย</th>
-                <th>น้ำหนัก</th>
-                <th>จัดการ</th>
-            </tr>
-            <ng-container *ngFor="let weight of allWeights; let i = index">
-                <tr>
-                    <!-- LEVEL 1 -->
-                    <td>
-                        <textarea [(ngModel)]="weight.issue" name="issue_{{i}}" ></textarea> <!-- ngIf later-->
-                    </td>
-            
-                    <!-- LEVEL 2 -->
-                    <td>
-                    </td>
-            
-                    <!-- LEVEL 3 -->
-                    <td>
-                    </td>
-            
-                    <!-- WEIGHT -->
-                    <td>
-                        <input type="number" [(ngModel)]="weight.weight" name="weight_{{i}}" />
-                    </td>
-            
-                    <!-- ACTION -->
-                    <td class="button-action">
-                        <!-- <button type="button" (click)="deleteWeight(weight)">Delete</button>
-                                <button type="button" (click)="addChild(weight)">Add</button> -->
-                        <button type="button" (click)="addChild(weight)">เพิ่มประเด็น</button>
-                        <button type="button" (click)="deleteItem(allWeights, i)">ลบ</button>
-                    </td>
+        <div class="row p-2">
+            <div class="col">
+                <div class="row-auto">
+                    <div class="mb-3 row">
+                        <label class="col-sm-2 form-label" for="topic-th">หัวข้อกาษาไทย: </label>
+                        <div class="col-sm-10">
+                            <input class="form-control" type="text" name="topic-th" [(ngModel)]="newTopic.topicTh" >
+                        </div>
+                    </div>
+                    <div class="mb-3 row">
+                        <label class="col-sm-2 form-label" for="topic-en">หัวข้อกาษาอังกฤษ: </label>
+                        <div class="col-sm-10">
+                            <input class="form-control" type="text" name="topic-en" [(ngModel)]="newTopic.topicEn">
+                        </div>                   
+                    </div>
+                    <div class="mb-3 row">
+                        <label class="col-sm-2 form-label" name="acronym">ตัวย่อ: </label>
+                        <div class="col-sm-10">
+                            <input class="form-control" type="text" name="acronym" [(ngModel)]="newTopic.acronym">
+                        </div>
+                    </div>
+                </div>
+                <div class="text-end">
+                    <button class="btn btn-primary" type="button" (click)="addWeight()">เพิ่มกระบวนการ</button>
+                </div>
+                <hr>
+            </div>
+        </div>
+        <div class="row p-2">
+            <div class="col">
+                <h2>หลักเกณฑ์</h2>
+            <table class="table table-bordered">
+                <thead class="table-primary text-center">
+                    <tr>
+                    <th scope="col">กระบวนการ</th>
+                    <th scope="col">ประเด็น</th>
+                    <th scope="col">ประเด็นย่อย</th>
+                    <th scope="col">น้ำหนัก</th>
+                    <th scope="col">จัดการ</th>
                 </tr>
-                <ng-container *ngFor="let child of weight.InverseHeaderCbesWeight; let j = index">
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let weight of allWeights; let i = index">
                     <tr>
                         <!-- LEVEL 1 -->
                         <td>
+                            <textarea class="form-control" [(ngModel)]="weight.issue" name="issue_{{i}}" ></textarea> <!-- ngIf later-->
                         </td>
-                        
+                
                         <!-- LEVEL 2 -->
                         <td>
-                            <textarea [(ngModel)]="child.issue" name="issue_{{i}}_{{j}}"></textarea> <!-- ngIf later-->
                         </td>
-    
+                
                         <!-- LEVEL 3 -->
                         <td>
                         </td>
                 
                         <!-- WEIGHT -->
                         <td>
-                            <input type="number" [(ngModel)]="child.weight" name="weight_{{i}}_{{j}}" />
+                            <input class="form-control" type="number" [(ngModel)]="weight.weight" name="weight_{{i}}" />
                         </td>
                 
                         <!-- ACTION -->
-                        <td class="button-action">
-                            <button type="button" (click)="addSubChild(child)">เพิ่มประเด็นย่อย</button>
-                            <button type="button" (click)="deleteItem(weight.InverseHeaderCbesWeight, j)">ลบ</button>
+                        <td class="p-2">
+                            <div class="d-grid gap-2 d-md-block">
+                                <button type="button" class="btn btn-primary me-md-2" (click)="addChild(weight)">เพิ่มประเด็น</button>
+                                <button type="button" class="btn btn-danger" (click)="deleteItem(allWeights, i)">ลบ</button>
+                            </div>
                         </td>
                     </tr>
-                    <tr  *ngFor="let sub_child of child.InverseHeaderCbesWeight; let k = index">
- <!-- LEVEL 1 -->
-                        <td>
-                        </td>
-                        
-                        <!-- LEVEL 2 -->
-                        <td>
-                        </td>
-                        
-                        <!-- LEVEL 3 -->
-                        <td>
-                            <textarea [(ngModel)]="sub_child.issue" name="issue_{{i}}_{{j}}_{{k}}" ></textarea> <!-- ngIf later-->
-                        </td>
-                
-                        <!-- WEIGHT -->
-                        <td>
-                            <input type="number" [(ngModel)]="sub_child.weight" name="weight_{{i}}_{{j}}_{{k}}" />
-                        </td>
-                
-                        <!-- ACTION -->
-                        <td class="button-action">
-                            <!-- <button type="button" (click)="deleteWeight(weight)">Delete</button>
-                                    <button type="button" (click)="addChild(weight)">Add</button> -->
-                            <button type="button" (click)="deleteItem(child.InverseHeaderCbesWeight, k)">ลบ</button>
-                        </td>
-                    </tr>
+                    <ng-container *ngFor="let child of weight.InverseHeaderCbesWeight; let j = index">
+                        <tr>
+                            <!-- LEVEL 1 -->
+                            <td>
+                            </td>
+                            
+                            <!-- LEVEL 2 -->
+                            <td>
+                                <textarea class="form-control" [(ngModel)]="child.issue" name="issue_{{i}}_{{j}}"></textarea> <!-- ngIf later-->
+                            </td>
+        
+                            <!-- LEVEL 3 -->
+                            <td>
+                            </td>
+                    
+                            <!-- WEIGHT -->
+                            <td>
+                                <input class="form-control" type="number" [(ngModel)]="child.weight" name="weight_{{i}}_{{j}}" />
+                            </td>
+                    
+                            <!-- ACTION -->
+                            <td class="p-2">
+                                <div class="d-grid gap-2 d-md-block">
+                                    <button type="button" class="btn btn-primary me-md-2" (click)="addSubChild(child)">เพิ่มประเด็นย่อย</button>
+                                    <button type="button" class="btn btn-danger" (click)="deleteItem(weight.InverseHeaderCbesWeight, j)">ลบ</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr  *ngFor="let sub_child of child.InverseHeaderCbesWeight; let k = index">
+                            <!-- LEVEL 1 -->
+                            <td>
+                            </td>
+                            
+                            <!-- LEVEL 2 -->
+                            <td>
+                            </td>
+                            
+                            <!-- LEVEL 3 -->
+                            <td>
+                                <textarea class="form-control" [(ngModel)]="sub_child.issue" name="issue_{{i}}_{{j}}_{{k}}" ></textarea> <!-- ngIf later-->
+                            </td>
+                    
+                            <!-- WEIGHT -->
+                            <td>
+                                <input class="form-control" type="number" [(ngModel)]="sub_child.weight" name="weight_{{i}}_{{j}}_{{k}}" />
+                            </td>
+                    
+                            <!-- ACTION -->
+                            <td class="p-2">
+                                <button type="button" class="btn btn-danger" (click)="deleteItem(child.InverseHeaderCbesWeight, k)">ลบ</button>
+                            </td>
+                        </tr>
+                    </ng-container>
                 </ng-container>
-            </ng-container>
-            </table>
-        <input type="submit" value="บันทึก">
+                </tbody>
+                </table>
+            <input class="btn btn-primary" type="submit" value="บันทึก">
+            </div>
+        </div>
     </form>
 </div>

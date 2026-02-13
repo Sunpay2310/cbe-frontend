@@ -1,21 +1,33 @@
-<div>
-    <button class="right-button" type="button" (click)="onCreateTopic()">เพิ่ม</button>
-    <table>
-        <tr>
-            <th>หัวข้อ</th>
-            <th>จัดการ</th>
-        </tr>
-        <tr *ngFor="let topic of allTopics">
-            <td>
-                {{topic.topicTh}}<br>
-                ({{topic.topicEn}} : {{topic.acronym}})
-            </td>
-            <td class="button-action">
-                <!-- <a [href]="'home/edit/'+topic.id"> -->
-                <button (click)="onEditTopic(topic.id)">แก้ไข</button>
-                <!-- </a> -->
-                <button (click)="onRemoveTopic(topic.id)">ลบ</button>
-            </td>
-        </tr>
-    </table>
+<div class="container-fluid">
+    <div class="row p-2">
+        <div class="col text-end">
+            <button class="btn btn-primary" type="button" (click)="onCreateTopic()">เพิ่ม</button>
+        </div>
+    </div>
+    <div class="row p-2">
+        <div class="col">
+            <table  class="table table-hover table-bordered">
+                <thead class="text-center">
+                    <tr class="table-primary">
+                        <th scope="col">หัวข้อ</th>
+                        <th scope="col">จัดการ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let topic of allTopics">
+                        <td>
+                            {{topic.topicTh}}<br>
+                            ({{topic.topicEn}} : {{topic.acronym}})
+                        </td>
+                        <td class=" p-2">
+                            <div class="d-grid gap-2 d-md-block">
+                                <button class="btn btn-secondary me-md-2" (click)="onEditTopic(topic.id)">แก้ไข</button>
+                                <button class="btn btn-danger" (click)="onRemoveTopic(topic.id)">ลบ</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>
