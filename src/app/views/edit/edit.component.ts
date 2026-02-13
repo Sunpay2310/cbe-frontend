@@ -11,7 +11,7 @@ import { CBEsTopicService } from '../../domain/cbes_topic.service';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './edit.component.html',
-  styleUrl: './edit.component.css'
+  styleUrl: './edit.component.scss'
 })
 export class EditComponent {
   constructor(private route:ActivatedRoute, private router: Router, private cbesTopicService: CBEsTopicService) {}

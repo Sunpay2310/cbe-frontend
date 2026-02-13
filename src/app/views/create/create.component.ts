@@ -14,7 +14,7 @@ import { CBEsTopicService } from '../../domain/cbes_topic.service';
     FormsModule
   ],
   templateUrl: './create.component.html',
-  styleUrl: './create.component.css'
+  styleUrl: './create.component.scss'
 })
 export class CreateComponent {
  constructor(private route:ActivatedRoute, private router: Router, private cbesTopicService: CBEsTopicService) {}
