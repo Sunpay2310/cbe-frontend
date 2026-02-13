@@ -1,0 +1,21 @@
+<div>
+    <button class="right-button" type="button" (click)="onCreateTopic()">เพิ่ม</button>
+    <table>
+        <tr>
+            <th>หัวข้อ</th>
+            <th>จัดการ</th>
+        </tr>
+        <tr *ngFor="let topic of allTopics">
+            <td>
+                {{topic.topicTh}}<br>
+                ({{topic.topicEn}} : {{topic.acronym}})
+            </td>
+            <td class="button-action">
+                <!-- <a [href]="'home/edit/'+topic.id"> -->
+                <button (click)="onEditTopic(topic.id)">แก้ไข</button>
+                <!-- </a> -->
+                <button (click)="onRemoveTopic(topic.id)">ลบ</button>
+            </td>
+        </tr>
+    </table>
+</div>
